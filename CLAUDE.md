@@ -26,10 +26,24 @@ Construido **AI-native** siguiendo la skill `desarrollo-backend` (leerla al trab
 - Tests:                        `./mvnw test`   (requiere Docker para Testcontainers)
 - Health:                       `curl localhost:8080/actuator/health`
 
+## Estructura del código
+
+Paquete base: `com.enrique.ecommerce`
+
+- `security/` — `SecurityConfig` (filter chain SS7: públicos vs autenticados, GET catálogo público, escritura ADMIN), `JwtConfig` (par RSA + `JwtEncoder`/`JwtDecoder` + `JwtAuthenticationConverter` que mapea claim `role`→`ROLE_*`), `TokenService` (emite JWT RS256).
+- `user/` — `User` (entidad), `Role` (enum), `UserRepository`; `UserService` (registro/perfil), `AuthService` (login); `AuthController` (`/v1/auth/register|login`), `UserController` (`/v1/users/me`); excepciones (`EmailAlreadyExists`, `InvalidCredentials`, `UserNotFound`); DTOs en `user/dto/`.
+- `catalog/` — `Category`, `Product` (entidades; `Product` `@ManyToOne` LAZY a `Category`), repos, services, controllers (`/v1/categories`, `/v1/products`); DTOs en `catalog/dto/`.
+- `common/` — `ApiError`, `GlobalExceptionHandler` (sin catch-all goloso), `NotFoundException` (404), `ConflictException` (409).
+- `resources/db/migration/` — Flyway: `V1__baseline`, `V2__users`, `V3__categories`, `V4__products`.
+
+### Patrón de recurso (catálogo)
+GET = público; POST/PUT/DELETE = `@PreAuthorize("hasRole('ADMIN')")`. Validación en el DTO; conflictos (nombre dup) → 409; inexistente → 404.
+
 ## Hitos (roadmap)
 - [x] M0 Setup (app + Postgres + Flyway + /health, dockerizado) ✅ verificado 2026-05-25
 - [x] M1 Auth & usuarios (Spring Security 7 + JWT RS256: register, login, /users/me, roles) ✅ verificado 2026-05-26
-- [ ] M2 Catálogo · [ ] M3 Carrito · [ ] M4 Órdenes · [ ] M5 Pagos
+- [~] M2 Catálogo — M2.1 categorías ✅, M2.2 productos ✅, M2.3 listado paginado/filtros ⬜
+- [ ] M3 Carrito · [ ] M4 Órdenes · [ ] M5 Pagos
 - [ ] M6 Calidad · [ ] M7 Despliegue
 
 Requisitos y plan completos: nota de Obsidian "Proyecto B1 - API E-commerce (Spring Boot)".
