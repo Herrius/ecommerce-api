@@ -1,7 +1,17 @@
 package com.enrique.ecommerce.order;
 
+import java.util.List;
+import java.util.Optional;
+import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface OrderRepository extends JpaRepository<Order, Long> {
-    // Consultas (historial del cliente, gestión admin) en M4.2 / M4.3.
+
+    // EntityGraph trae los items en la misma consulta (anti-N+1 al mapear).
+    @EntityGraph(attributePaths = "items")
+    List<Order> findByUserIdOrderByCreatedAtDesc(Long userId);
+
+    @Override
+    @EntityGraph(attributePaths = "items")
+    Optional<Order> findById(Long id);
 }

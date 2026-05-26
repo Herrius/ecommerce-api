@@ -86,7 +86,8 @@ public class CartService {
     }
 
     // Cada usuario tiene a lo más un carrito; se crea perezosamente al primer acceso.
-    Cart getOrCreateCart(String email) {
+    // public: OrderService lo reutiliza para tomar el carrito al crear la orden.
+    public Cart getOrCreateCart(String email) {
         Long userId = userRepository.findByEmail(email)
                 .orElseThrow(() -> new UserNotFoundException(email))
                 .getId();
