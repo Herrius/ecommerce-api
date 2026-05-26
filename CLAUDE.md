@@ -28,7 +28,7 @@ Construido **AI-native** siguiendo la skill `desarrollo-backend` (leerla al trab
 
 ## Hitos (roadmap)
 - [x] M0 Setup (app + Postgres + Flyway + /health, dockerizado) ✅ verificado 2026-05-25
-- [ ] M1 Auth & usuarios (Spring Security + JWT)
+- [x] M1 Auth & usuarios (Spring Security 7 + JWT RS256: register, login, /users/me, roles) ✅ verificado 2026-05-26
 - [ ] M2 Catálogo · [ ] M3 Carrito · [ ] M4 Órdenes · [ ] M5 Pagos
 - [ ] M6 Calidad · [ ] M7 Despliegue
 

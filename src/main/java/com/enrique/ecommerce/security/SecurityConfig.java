@@ -3,6 +3,7 @@ package com.enrique.ecommerce.security;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import java.util.List;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.core.GrantedAuthority;
@@ -34,6 +35,9 @@ public class SecurityConfig {
                 // El forward interno a /error (p. ej. en un 404) también pasa por
                 // seguridad; permitirlo evita que un 404 legítimo termine como 403.
                 .requestMatchers("/error").permitAll()
+                // Catálogo: lectura pública (GET). La escritura (POST/PUT/DELETE) no
+                // matchea aquí → cae en authenticated() + @PreAuthorize("hasRole('ADMIN')").
+                .requestMatchers(HttpMethod.GET, "/v1/categories/**", "/v1/products/**").permitAll()
                 // Todo lo demás exige autenticación.
                 .anyRequest().authenticated()
             )

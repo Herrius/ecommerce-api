@@ -1,0 +1,6 @@
+-- M2.1: categorías del catálogo.
+CREATE TABLE categories (
+    id         BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    name       VARCHAR(100) NOT NULL UNIQUE,
+    created_at TIMESTAMPTZ  NOT NULL DEFAULT now()
+);
