@@ -2,6 +2,7 @@ package com.enrique.ecommerce.security;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
@@ -33,7 +34,10 @@ public class SecurityConfig {
             )
             // Es una API REST: sin login por formulario ni HTTP Basic.
             .httpBasic(basic -> basic.disable())
-            .formLogin(form -> form.disable());
+            .formLogin(form -> form.disable())
+            // Habilita la validación de JWT (Bearer token). Esto además instala el
+            // entry point que responde 401 a los no-autenticados (en vez del 403 por defecto).
+            .oauth2ResourceServer(oauth2 -> oauth2.jwt(Customizer.withDefaults()));
         return http.build();
     }
 
