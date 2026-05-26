@@ -48,8 +48,9 @@ GET = público; POST/PUT/DELETE = `@PreAuthorize("hasRole('ADMIN')")`. Validaci�
 - [x] M2 Catálogo (categorías + productos + listado paginado con filtros) ✅ verificado 2026-05-26
 - [x] M3 Carrito (ver + agregar/actualizar/quitar ítems, validación de stock) ✅ verificado 2026-05-26
 - [x] M4 Órdenes (crear desde carrito, historial, máquina de estados, admin) ✅ verificado 2026-05-26
-- [ ] M5 Pagos
-- [ ] M6 Calidad · [ ] M7 Despliegue
+- [x] M5 Pagos (mock; PENDIENTE→PAGADA) ✅ verificado 2026-05-26
+- [x] M6 Calidad (tests unitarios JUnit+Mockito, 5 verdes) ✅ verificado 2026-05-26
+- [x] M7 Despliegue (imagen prod no-root verificada; README deploy + hardening) ✅ 2026-05-26
 
 Requisitos y plan completos: nota de Obsidian "Proyecto B1 - API E-commerce (Spring Boot)".
 
