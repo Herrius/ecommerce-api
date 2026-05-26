@@ -4,6 +4,9 @@ import com.enrique.ecommerce.catalog.dto.CategoryResponse;
 import com.enrique.ecommerce.catalog.dto.ProductRequest;
 import com.enrique.ecommerce.catalog.dto.ProductResponse;
 import com.enrique.ecommerce.common.NotFoundException;
+import com.enrique.ecommerce.common.PageResponse;
+import java.math.BigDecimal;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -21,6 +24,16 @@ public class ProductService {
     @Transactional(readOnly = true)
     public ProductResponse get(Long id) {
         return toResponse(find(id));
+    }
+
+    @Transactional(readOnly = true)
+    public PageResponse<ProductResponse> list(Long categoryId, BigDecimal minPrice,
+                                              BigDecimal maxPrice, String q, Pageable pageable) {
+        // Armamos el patrón LIKE en minúsculas aquí (o null si no hay búsqueda),
+        // para no aplicar funciones a un parámetro nulo en SQL.
+        String namePattern = (q == null || q.isBlank()) ? null : "%" + q.toLowerCase() + "%";
+        return PageResponse.from(
+                productRepository.search(categoryId, minPrice, maxPrice, namePattern, pageable).map(this::toResponse));
     }
 
     @Transactional

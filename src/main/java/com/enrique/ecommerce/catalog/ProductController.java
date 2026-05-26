@@ -2,7 +2,11 @@ package com.enrique.ecommerce.catalog;
 
 import com.enrique.ecommerce.catalog.dto.ProductRequest;
 import com.enrique.ecommerce.catalog.dto.ProductResponse;
+import com.enrique.ecommerce.common.PageResponse;
 import jakarta.validation.Valid;
+import java.math.BigDecimal;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -12,6 +16,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -25,7 +30,18 @@ public class ProductController {
         this.service = service;
     }
 
-    // ---- Lectura pública (el listado paginado llega en M2.3) ----
+    // ---- Lectura pública ----
+
+    // Listado paginado con filtros opcionales. Pageable se resuelve de ?page,size,sort.
+    @GetMapping
+    public PageResponse<ProductResponse> list(
+            @RequestParam(required = false) Long category,
+            @RequestParam(required = false) BigDecimal minPrice,
+            @RequestParam(required = false) BigDecimal maxPrice,
+            @RequestParam(required = false) String q,
+            @PageableDefault(size = 20, sort = "id") Pageable pageable) {
+        return service.list(category, minPrice, maxPrice, q, pageable);
+    }
 
     @GetMapping("/{id}")
     public ProductResponse get(@PathVariable Long id) {
