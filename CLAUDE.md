@@ -45,7 +45,7 @@ GET = público; POST/PUT/DELETE = `@PreAuthorize("hasRole('ADMIN')")`. Validaci�
 ## Hitos (roadmap)
 - [x] M0 Setup (app + Postgres + Flyway + /health, dockerizado) ✅ verificado 2026-05-25
 - [x] M1 Auth & usuarios (Spring Security 7 + JWT RS256: register, login, /users/me, roles) ✅ verificado 2026-05-26
-- [~] M2 Catálogo — M2.1 categorías ✅, M2.2 productos ✅, M2.3 listado paginado/filtros ⬜
+- [x] M2 Catálogo (categorías + productos + listado paginado con filtros) ✅ verificado 2026-05-26
 - [ ] M3 Carrito · [ ] M4 Órdenes · [ ] M5 Pagos
 - [ ] M6 Calidad · [ ] M7 Despliegue
 
