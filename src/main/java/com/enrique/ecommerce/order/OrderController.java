@@ -38,4 +38,10 @@ public class OrderController {
     public OrderResponse get(@AuthenticationPrincipal Jwt jwt, @PathVariable Long id) {
         return orderService.getMyOrder(jwt.getSubject(), id);
     }
+
+    // Pago (mock): el cliente confirma su propia orden, PENDIENTE -> PAGADA.
+    @PostMapping("/{id}/pay")
+    public OrderResponse pay(@AuthenticationPrincipal Jwt jwt, @PathVariable Long id) {
+        return orderService.pay(jwt.getSubject(), id);
+    }
 }

@@ -73,6 +73,22 @@ public class OrderService {
         return toResponse(order);
     }
 
+    @Transactional
+    public OrderResponse pay(String email, Long id) {
+        Order order = orderRepository.findById(id)
+                .orElseThrow(() -> new NotFoundException("Orden no encontrada: " + id));
+        if (!order.getUserId().equals(userId(email))) {
+            throw new NotFoundException("Orden no encontrada: " + id);
+        }
+        if (!order.getStatus().canTransitionTo(OrderStatus.PAGADA)) {
+            throw new ConflictException("La orden no se puede pagar en estado " + order.getStatus());
+        }
+        // Pago MOCK: aquí iría la integración con Stripe (crear PaymentIntent y
+        // confirmarlo). Por ahora confirmamos directo: PENDIENTE -> PAGADA.
+        order.setStatus(OrderStatus.PAGADA);
+        return toResponse(order);
+    }
+
     // ---- Admin ----
 
     @Transactional(readOnly = true)
