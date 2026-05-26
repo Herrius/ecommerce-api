@@ -1,4 +1,7 @@
-# CLAUDE.md — B1 E-commerce API
+# B1 E-commerce API — Guía para agentes
+
+> Este archivo es la fuente de verdad. `AGENTS.md` es un symlink a él (estándar
+> neutral leído por Cursor/Codex/etc.); `CLAUDE.md` lo lee Claude Code. Editar solo este.
 
 Proyecto del pivote a desarrollo de Enrique (track Backend). API REST de e-commerce.
 Construido **AI-native** siguiendo la skill `desarrollo-backend` (leerla al trabajar aquí).
