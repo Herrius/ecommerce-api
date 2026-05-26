@@ -47,7 +47,8 @@ GET = público; POST/PUT/DELETE = `@PreAuthorize("hasRole('ADMIN')")`. Validaci�
 - [x] M1 Auth & usuarios (Spring Security 7 + JWT RS256: register, login, /users/me, roles) ✅ verificado 2026-05-26
 - [x] M2 Catálogo (categorías + productos + listado paginado con filtros) ✅ verificado 2026-05-26
 - [x] M3 Carrito (ver + agregar/actualizar/quitar ítems, validación de stock) ✅ verificado 2026-05-26
-- [ ] M4 Órdenes · [ ] M5 Pagos
+- [x] M4 Órdenes (crear desde carrito, historial, máquina de estados, admin) ✅ verificado 2026-05-26
+- [ ] M5 Pagos
 - [ ] M6 Calidad · [ ] M7 Despliegue
 
 Requisitos y plan completos: nota de Obsidian "Proyecto B1 - API E-commerce (Spring Boot)".
