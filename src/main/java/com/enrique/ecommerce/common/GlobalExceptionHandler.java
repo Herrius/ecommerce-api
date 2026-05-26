@@ -1,6 +1,7 @@
 package com.enrique.ecommerce.common;
 
 import com.enrique.ecommerce.user.EmailAlreadyExistsException;
+import com.enrique.ecommerce.user.InvalidCredentialsException;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
@@ -23,6 +24,11 @@ public class GlobalExceptionHandler {
         return build(HttpStatus.CONFLICT, "EMAIL_ALREADY_EXISTS", ex.getMessage(), null);
     }
 
+    @ExceptionHandler(InvalidCredentialsException.class)
+    public ResponseEntity<ApiError> handleInvalidCredentials(InvalidCredentialsException ex) {
+        return build(HttpStatus.UNAUTHORIZED, "INVALID_CREDENTIALS", ex.getMessage(), null);
+    }
+
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<ApiError> handleValidation(MethodArgumentNotValidException ex) {
         Map<String, String> fields = new HashMap<>();
@@ -32,13 +38,11 @@ public class GlobalExceptionHandler {
         return build(HttpStatus.BAD_REQUEST, "VALIDATION_ERROR", "Datos de entrada inválidos.", fields);
     }
 
-    @ExceptionHandler(Exception.class)
-    public ResponseEntity<ApiError> handleGeneric(Exception ex) {
-        // No filtramos el detalle interno al cliente (seguridad); el stacktrace
-        // queda en el log del servidor.
-        return build(HttpStatus.INTERNAL_SERVER_ERROR, "INTERNAL_ERROR",
-                "Ocurrió un error inesperado.", null);
-    }
+    // NOTA: a propósito NO hay un @ExceptionHandler(Exception.class) catch-all.
+    // Atrapaba excepciones del framework con status propio (p. ej.
+    // NoResourceFoundException = 404) y las convertía en 500. Las excepciones no
+    // manejadas las resuelve Spring con su código correcto. Unificar TODO al
+    // formato ApiError (vía ResponseEntityExceptionHandler) es tarea de M6.
 
     private ResponseEntity<ApiError> build(HttpStatus status, String code, String message, Object details) {
         String requestId = UUID.randomUUID().toString().substring(0, 8);
