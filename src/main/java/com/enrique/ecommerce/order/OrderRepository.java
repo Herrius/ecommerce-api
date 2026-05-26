@@ -14,4 +14,8 @@ public interface OrderRepository extends JpaRepository<Order, Long> {
     @Override
     @EntityGraph(attributePaths = "items")
     Optional<Order> findById(Long id);
+
+    // Listado admin (todas las órdenes, más recientes primero).
+    @EntityGraph(attributePaths = "items")
+    List<Order> findAllByOrderByCreatedAtDesc();
 }

@@ -73,6 +73,26 @@ public class OrderService {
         return toResponse(order);
     }
 
+    // ---- Admin ----
+
+    @Transactional(readOnly = true)
+    public List<OrderResponse> listAll() {
+        return orderRepository.findAllByOrderByCreatedAtDesc().stream()
+                .map(this::toResponse)
+                .toList();
+    }
+
+    @Transactional
+    public OrderResponse changeStatus(Long id, OrderStatus newStatus) {
+        Order order = orderRepository.findById(id)
+                .orElseThrow(() -> new NotFoundException("Orden no encontrada: " + id));
+        if (!order.getStatus().canTransitionTo(newStatus)) {
+            throw new ConflictException("Transición inválida: " + order.getStatus() + " → " + newStatus);
+        }
+        order.setStatus(newStatus); // dirty checking persiste el cambio
+        return toResponse(order);
+    }
+
     private Long userId(String email) {
         return userRepository.findByEmail(email)
                 .orElseThrow(() -> new UserNotFoundException(email))
