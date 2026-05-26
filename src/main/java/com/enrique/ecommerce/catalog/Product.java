@@ -10,6 +10,7 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.PrePersist;
 import jakarta.persistence.Table;
+import jakarta.persistence.Version;
 import java.math.BigDecimal;
 import java.time.OffsetDateTime;
 
@@ -20,6 +21,12 @@ public class Product {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    // Optimistic locking: Hibernate incrementa y verifica esta versión en cada
+    // update. Si dos transacciones tocan el mismo producto (p. ej. descontar
+    // stock), la segunda en commitear falla → evita sobreventa.
+    @Version
+    private long version;
 
     @Column(nullable = false, length = 150)
     private String name;
