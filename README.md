@@ -1,4 +1,6 @@
-# B1 — E-commerce API
+# E-commerce API
+
+[![CI](https://github.com/Herrius/ecommerce-api/actions/workflows/ci.yml/badge.svg)](https://github.com/Herrius/ecommerce-api/actions/workflows/ci.yml)
 
 API REST de e-commerce (catálogo, carrito, órdenes, pagos) en Spring Boot.
 Proyecto de portafolio. Stack: **Java 21 · Spring Boot 4 · PostgreSQL · Docker**.
